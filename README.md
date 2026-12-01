@@ -44,8 +44,10 @@ A full replacement for our Salesforce Commerce Cloud site, built on open-source
   whether they sign in or look up a guest order. (`backend/.../lib/legacy-orders.ts`)
 - **Reviews** (Yotpo) and SEO redirects carried over from the old site.
 
-Status: the store runs as a private preview. The launch was paused in October 2026 to focus the
-team on fulfilment — a business decision, not a technical one.
+Status: in October 2026 we chose WooCommerce for the brand site instead, so our web developer
+can run it directly; it went live on 19 November 2026 ([case study 8](docs/case-studies/08-site-move-and-black-friday.md)).
+This Medusa build stays a private preview, and our clearance outlet runs on its own separate
+Medusa store. A business decision, not a technical one.
 
 ---
 
@@ -66,6 +68,8 @@ them from my phone (Remote Control / Slack / Telegram).
 | `yd-ops` | reviews the others' work; release checks |
 | `tally` | inventory and order truth across warehouses (in production) |
 | `cs` | customer-service triage in Zendesk (in production) |
+| factory ordering | forecasts demand and drafts production orders for our factory (in production, human-approved) |
+| `woo` | the WooCommerce theme for the new brand site |
 
 A few things I learned running agents this way — see [docs/how-i-work-with-agents.md](docs/how-i-work-with-agents.md):
 
@@ -101,6 +105,16 @@ real numbers and no customer details:
 5. **[Reviewing API access before it went live](docs/case-studies/05-security-review.md)** —
    catching an over-broad permission that would have let an integration start any job on the
    production store.
+
+6. **[Drafting factory production orders from live sales](docs/case-studies/06-factory-order-agent.md)** —
+   a forecast → rules → human approval → size-split → critic pipeline. Drafts only; I send.
+
+7. **[From phone photos of box slips to a warehouse receiving notice](docs/case-studies/07-box-slips-to-warehouse.md)** —
+   9 boxes and 855 units reconciled from photos, catching 92 SKUs the warehouse would have refused.
+
+8. **[Moving the brand site, then surviving Black Friday](docs/case-studies/08-site-move-and-black-friday.md)** —
+   every agent reading the new store within a day, a live orders sheet, and an outage diagnosed
+   from hosting metrics the morning of the sale.
 
 ---
 
